@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Соня и Даша: Лучшие подруги</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Arial Black', sans-serif; }
+        
+        .nature {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F7FA 100%);
+            position: relative;
+        }
+
+        /* СОЛНЦЕ И ОБЛАКА */
+        .sun { position: absolute; top: 30px; right: 50px; width: 90px; height: 90px; background: #FFEB3B; border-radius: 50%; box-shadow: 0 0 50px #FBC02D; animation: sunGlow 3s infinite alternate; }
+        @keyframes sunGlow { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        .cloud { position: absolute; background: white; border-radius: 50px; width: 130px; height: 45px; opacity: 0.9; animation: moveClouds 25s infinite linear; }
+        .cloud::after { content: ''; position: absolute; width: 70px; height: 70px; background: white; border-radius: 50%; top: -35px; left: 25px; }
+        @keyframes moveClouds { from { left: -200px; } to { left: 110%; } }
+
+        /* ДЕРЕВЬЯ */
+        .tree { position: absolute; bottom: 20%; width: 25px; height: 120px; background: #5D4037; border-radius: 5px; }
+        .leaves { position: absolute; top: -90px; left: -50px; width: 120px; height: 120px; background: #2E7D32; border-radius: 50%; box-shadow: 20px 20px 0 #388E3C; animation: sway 4s infinite ease-in-out; }
+        @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+
+        /* ПЕРСОНАЖИ */
+        .friends-container { position: absolute; bottom: 17%; left: 50%; transform: translateX(-50%); display: flex; gap: 30px; align-items: flex-end; z-index: 20; }
+        .char-box { display: flex; flex-direction: column; align-items: center; position: relative; }
+        
+        /* ИМЕНА СВЕРХУ */
+        .name { color: #2C3E50; font-size: 36px; margin-bottom: 95px; text-shadow: 2px 2px white; font-weight: 900; z-index: 100; position: relative; }
+
+        /* МАНУЛ СОНЯ */
+        .manul { width: 160px; height: 130px; background: #9E9E9E; border-radius: 70px 70px 30px 30px; position: relative; border: 3px solid #757575; }
+        .m-head { width: 120px; height: 100px; background: #9E9E9E; border-radius: 50%; position: absolute; bottom: 60px; left: 20px; border: 2px solid #757575; z-index: 2; }
+        .m-ear { width: 40px; height: 30px; background: #757575; border-radius: 50% 50% 0 0; position: absolute; top: -10px; }
+        .m-eye { width: 22px; height: 26px; background: #4CAF50; border-radius: 50%; position: absolute; top: 25px; border: 2px solid #1B5E20; overflow: hidden; }
+        .m-eye::after { content:''; position:absolute; width:7px; height:7px; background:#FFF; left:4px; top:4px; border-radius:50%; opacity:0.8; }
+        .m-nose { width: 14px; height: 10px; background: #333; border-radius: 50%; position: absolute; top: 55px; left: 53px; }
+        .mustache { position: absolute; width: 45px; height: 1px; background: #EEE; top: 62px; opacity: 0.8; }
+        .m-left { left: 5px; transform: rotate(-5deg); box-shadow: 0 8px 0 #EEE, 0 -8px 0 #EEE; }
+        .m-right { right: 5px; transform: rotate(5deg); box-shadow: 0 8px 0 #EEE, 0 -8px 0 #EEE; }
+
+        /* КОЗА ДАША */
+        .goat { width: 160px; height: 130px; background: #F5F5F5; border-radius: 70px 70px 30px 30px; position: relative; border: 3px solid #BDBDBD; }
+        .g-head { width: 105px; height: 125px; background: #F5F5F5; border-radius: 50px; position: absolute; bottom: 65px; left: 27px; border: 2px solid #BDBDBD; z-index: 2; }
+        /* РОГА И БОРОДА */
+        .g-horn { width: 15px; height: 50px; background: #9E9E9E; border-radius: 10px; position: absolute; top: -40px; border: 1px solid #757575; z-index: 1; }
+        .g-beard { width: 25px; height: 35px; background: #FFF; border-radius: 0 0 15px 15px; position: absolute; bottom: -25px; left: 40px; border-left: 2px solid #EEE; border-right: 2px solid #EEE; }
+        
+        .g-eye { width: 22px; height: 22px; background: #5D4037; border-radius: 50%; position: absolute; top: 35px; border: 2px solid #3E2723; }
+        .g-eye::after { content:''; position:absolute; width:8px; height:8px; background:#FFF; left:4px; top:4px; border-radius:50%; opacity:0.8; }
+        .g-nose { width: 18px; height: 12px; background: #FF80AB; border-radius: 50%; position: absolute; top: 70px; left: 43px; }
+        .g-mouth { width: 30px; height: 15px; border-bottom: 3px solid #FF80AB; border-radius: 50%; position: absolute; top: 75px; left: 37px; }
+
+        /* ПИВО */
+        .beer { width: 45px; height: 55px; background: #FFB300; border: 3px solid #FFF; border-radius: 5px; position: absolute; bottom: 25px; z-index: 35; overflow: hidden; }
+        .beer::before { content: '...'; position: absolute; bottom: 0; width: 100%; color: white; font-size: 25px; animation: bubbles 2s infinite linear; text-align: center; }
+        @keyframes bubbles { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-50px); opacity: 0; } }
+        .foam { position: absolute; top: 0; width: 100%; height: 15px; background: white; animation: foamShake 1s infinite alternate; }
+        .handle { width: 18px; height: 30px; border: 4px solid #FFF; border-radius: 0 12px 12px 0; position: absolute; right: -18px; top: 12px; }
+
+        /* ЛАВОЧКА И ГАЗОН */
+        .bench { position: absolute; bottom: 15%; left: 50%; transform: translateX(-50%); width: 500px; height: 25px; background: #8D6E63; border-radius: 10px; z-index: 10; border: 2px solid #5D4037; }
+        .grass-area { position: absolute; bottom: 0; width: 100%; height: 25%; background: #4CAF50; border-top: 10px solid #66BB6A; }
+    </style>
+</head>
+<body>
+
+<div class="nature">
+    <div class="sun"></div>
+    <div class="cloud" style="top:50px; animation-duration: 20s;"></div>
+
+    <div class="tree" style="left:10%;"><div class="leaves"></div></div>
+    <div class="tree" style="right:12%;"><div class="leaves"></div></div>
+
+    <div class="friends-container">
+        <!-- Соня -->
+        <div class="char-box">
+            <div class="name">СОНЯ</div>
+            <div class="manul">
+                <div class="m-head">
+                    <div class="m-ear" style="left:5px; transform: rotate(-15deg);"></div>
+                    <div class="m-ear" style="right:5px; transform: rotate(15deg);"></div>
+                    <div class="m-eye" style="left:20px;"><div style="width:6px;height:15px;background:black;margin:5px auto;border-radius:50%"></div></div>
+                    <div class="m-eye" style="right:20px;"><div style="width:6px;height:15px;background:black;margin:5px auto;border-radius:50%"></div></div>
+                    <div class="m-nose"></div>
+                    <div class="mustache m-left"></div><div class="mustache m-right"></div>
+                </div>
+                <div class="beer" style="right:-20px;"><div class="foam"></div><div class="handle"></div></div>
+            </div>
+        </div>
+
+        <!-- Даша -->
+        <div class="char-box">
+            <div class="name">ДАША</div>
+            <div class="goat">
+                <div class="g-head">
+                    <div class="g-horn" style="left:15px; transform: rotate(-25deg);"></div>
+                    <div class="g-horn" style="right:15px; transform: rotate(25deg);"></div>
+                    <div class="g-beard"></div>
+                    <div class="g-eye" style="left:20px;"></div>
+                    <div class="g-eye" style="right:20px;"></div>
+                    <div class="g-nose"></div>
+                    <div class="g-mouth"></div>
+                </div>
+                <div class="beer" style="left:-25px;"><div class="foam"></div><div class="handle" style="left:-18px; border-radius: 12px 0 0 12px;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bench"></div>
+    <div class="grass-area"></div>
+</div>
+
+</body>
+</html>
